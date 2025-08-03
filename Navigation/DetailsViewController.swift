@@ -50,8 +50,10 @@ class DetailsViewController: UIViewController {
         let appearance = UINavigationBarAppearance()
         appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.black]
         appearance.titleTextAttributes = [.foregroundColor: UIColor.black]
-        appearance.subtitleTextAttributes = [.foregroundColor: UIColor.black]
-        appearance.largeSubtitleTextAttributes = [.foregroundColor: UIColor.black]
+        if #available(iOS 26.0, *) {
+            appearance.subtitleTextAttributes = [.foregroundColor: UIColor.black]
+            appearance.largeSubtitleTextAttributes = [.foregroundColor: UIColor.black]
+        }
         navigationController?.navigationBar.standardAppearance = appearance
     }
     
@@ -85,11 +87,13 @@ class DetailsViewController: UIViewController {
     func setupBinding() {
         
         navigationItem.title = "Title"
-        navigationItem.subtitle = "Subtitle"
+        if #available(iOS 26.0, *) {
+            navigationItem.subtitle = "Subtitle"
+            navigationItem.largeTitle = "Large Title"
+            navigationItem.largeSubtitle = "Large Subtitle"
+        }  else {
         
-        navigationItem.largeTitle = "Large Title"
-        navigationItem.largeSubtitle = "Large Subtitle"
-                
+        }
         navigationItem.largeTitleDisplayMode = .automatic
         heroImage.image = UIImage(named: "hero-image")
         

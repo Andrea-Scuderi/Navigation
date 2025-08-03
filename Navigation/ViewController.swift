@@ -51,7 +51,11 @@ class ViewController: UIViewController {
             .foregroundColor: UIColor.black
         ])
         let title = AttributedString("Main", attributes: attributes)
-        navigationItem.attributedTitle = title
+        if #available(iOS 26.0, *) {
+            navigationItem.attributedTitle = title
+        } else {
+            navigationItem.title = "Main"
+        }
         button.setTitle("Go to Details", for: .normal)
     }
     
@@ -59,11 +63,15 @@ class ViewController: UIViewController {
     func onClick() {
         let appearance = UINavigationBarAppearance()
         appearance.titleTextAttributes = [.foregroundColor: UIColor.white]
-        appearance.subtitleTextAttributes = [.foregroundColor: UIColor.white]
-        appearance.backgroundColor = .black.withAlphaComponent(0.3)
-        
         appearance.largeTitleTextAttributes = [.foregroundColor: UIColor.white]
-        appearance.largeSubtitleTextAttributes = [.foregroundColor: UIColor.white]
+        if #available(iOS 26.0, *) {
+            appearance.subtitleTextAttributes = [.foregroundColor: UIColor.white]
+            appearance.largeSubtitleTextAttributes = [.foregroundColor: UIColor.white]
+        } else {
+            navigationController?.navigationBar.tintColor = .white
+            navigationItem.backButtonDisplayMode = .minimal
+        }
+        appearance.backgroundColor = .black.withAlphaComponent(0.3)
         navigationController?.navigationBar.standardAppearance = appearance
         
         let detailsViewController = DetailsViewController()
