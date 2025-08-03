@@ -20,5 +20,4 @@ Supports large titles with subtitle, and includes a navigation bar with a back b
 
 | Large Title   | Regular Title |
 | -------- | ------- |
-| ![Navigation on iOS 26](Images/iOS26-1.png) | 
-![Navigation Scrolling on iOS 26](Images/iOS26-2.png) |
+| ![Navigation on iOS 26](Images/iOS26-1.png) | ![Navigation Scrolling on iOS 26](Images/iOS26-2.png) |
